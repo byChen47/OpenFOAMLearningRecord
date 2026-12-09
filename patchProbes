@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2206                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+application   interFoam;
+
+functions
+{
+    #includeIfPresent   "probesDict1"; 
+    dynamicPressureField
+    {
+        type            exprField;
+        libs            (fieldFunctionObjects);
+        field           pDyn;
+        expression      "p - rho * (g & pos())";
+        dimensions      [1 -1 -2 0 0 0 0];
+        store           true;
+        // 默认每个时间步执行，无需额外设置
+        autowrite       true;                  // 场写入时间步目录，ParaView 可见
+
+        // 场写入频率：与主结果同步
+        writeControl    timeStep;
+        writeInterval  100;
+    }    
+}
+
+// this can capth the dynamic pressure in the dynamic patch,
+// and the dynamic pressure is not equal the p_rgh,
+// p_rgh  = total pressure(p) - rho*g* hRef,
+// due to the hRef we didn't set, thoes may be have different pressure in different local,
+// especially in liquid sloshing, so I create the functions to have a better method to 
+// record the dynamic pressure in different local.
