@@ -19,7 +19,7 @@ P1
 {
     type            patchProbes;
     libs            (sampling);
-    patch           frontAndBack; // change as you want
+    patch           frontAndBack;
 
     // includeOutOfBounds true;
 
@@ -28,11 +28,14 @@ P1
 
     fields          
     (
-        pDyn 
+        p
     );
 
     probeLocations
     (
-        (0 -0.6165 0.01)  // change as you locations
+        (0 -0.6165 0.01)
     );
 }
+// after finish calculate, you need to use p subtract the original position
+// p - rho * h * (water depth - position)
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
