@@ -36,6 +36,8 @@ P1
         (0 -0.6165 0.01)
     );
 }
+// due to ust the patchProbes, the probes alway connect to the patch,
+// which is not different with type set as probes.
 // after finish calculate, you need to use p subtract the original position
 // p - rho * h * (water depth - position)
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
