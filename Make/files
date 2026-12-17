@@ -1,3 +1,0 @@
-sloshingSurgeEnergy.C
-
-LIB = $(FOAM_USER_LIBBIN)/libsloshingEnergyAudit
