@@ -1,0 +1,4 @@
+// Insert inside existing functions dictionary in controlDict.
+#include "energyFunctions"
+#include "baffleFunctions"
+#include "rightFaceFunctions"

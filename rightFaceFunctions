@@ -1,0 +1,116 @@
+// Include inside functions AFTER energyFunctions (creates Urel and epsilonEst).
+// Interpolated surface fields are used by the faceZone averages below.
+rightSpeed
+{
+    type exprField;
+    libs (fieldFunctionObjects);
+    field speedRel;
+    expression "mag(Urel)";
+    dimensions [0 1 -1 0 0 0 0];
+    autowrite false;
+    executeControl timeStep;
+    executeInterval 1;
+}
+rightInterpolate
+{
+    type surfaceInterpolate;
+    libs (fieldFunctionObjects);
+    fields ((U URightFace) (Urel UrelRightFace)
+            (speedRel speedRightFace) (p pRightFace)
+            (p_rgh pRghRightFace) (k kRightFace)
+            (omega omegaRightFace) (epsilonEst epsilonRightFace)
+            (alpha.water alphaRightFace));
+    executeControl timeStep;
+    executeInterval 1;
+    writeControl none;
+}
+
+right0p25D
+{
+    type surfaceFieldValue;
+    libs (fieldFunctionObjects);
+    regionType faceZone;
+    name planePlus0p25D;
+    operation areaAverage;
+    fields (URightFace UrelRightFace speedRightFace pRightFace
+            pRghRightFace kRightFace omegaRightFace epsilonRightFace alphaRightFace);
+    writeFields false;
+    log false;
+    writeControl adjustableRunTime;
+    writeInterval 0.01;
+}
+
+right0p5D
+{
+    type surfaceFieldValue;
+    libs (fieldFunctionObjects);
+    regionType faceZone;
+    name planePlus0p5D;
+    operation areaAverage;
+    fields (URightFace UrelRightFace speedRightFace pRightFace
+            pRghRightFace kRightFace omegaRightFace epsilonRightFace alphaRightFace);
+    writeFields false;
+    log false;
+    writeControl adjustableRunTime;
+    writeInterval 0.01;
+}
+
+right1p0D
+{
+    type surfaceFieldValue;
+    libs (fieldFunctionObjects);
+    regionType faceZone;
+    name planePlus1p0D;
+    operation areaAverage;
+    fields (URightFace UrelRightFace speedRightFace pRightFace
+            pRghRightFace kRightFace omegaRightFace epsilonRightFace alphaRightFace);
+    writeFields false;
+    log false;
+    writeControl adjustableRunTime;
+    writeInterval 0.01;
+}
+
+right2p0D
+{
+    type surfaceFieldValue;
+    libs (fieldFunctionObjects);
+    regionType faceZone;
+    name planePlus2p0D;
+    operation areaAverage;
+    fields (URightFace UrelRightFace speedRightFace pRightFace
+            pRghRightFace kRightFace omegaRightFace epsilonRightFace alphaRightFace);
+    writeFields false;
+    log false;
+    writeControl adjustableRunTime;
+    writeInterval 0.01;
+}
+
+right4p0D
+{
+    type surfaceFieldValue;
+    libs (fieldFunctionObjects);
+    regionType faceZone;
+    name planePlus4p0D;
+    operation areaAverage;
+    fields (URightFace UrelRightFace speedRightFace pRightFace
+            pRghRightFace kRightFace omegaRightFace epsilonRightFace alphaRightFace);
+    writeFields false;
+    log false;
+    writeControl adjustableRunTime;
+    writeInterval 0.01;
+}
+
+right8p0D
+{
+    type surfaceFieldValue;
+    libs (fieldFunctionObjects);
+    regionType faceZone;
+    name planePlus8p0D;
+    operation areaAverage;
+    fields (URightFace UrelRightFace speedRightFace pRightFace
+            pRghRightFace kRightFace omegaRightFace epsilonRightFace alphaRightFace);
+    writeFields false;
+    log false;
+    writeControl adjustableRunTime;
+    writeInterval 0.01;
+}

@@ -1,0 +1,15 @@
+energySurge
+{
+    type sloshingSurgeEnergy;
+    libs ("libsloshingEnergyAudit.so");
+    executeControl timeStep;
+    executeInterval 1;
+    rhoLiquid 1000;
+    nuLiquid 1.09e-6;
+    rhoAir 1;
+    nuAir 1.48e-5;
+    sigma 0.07;
+    betaStar 0.09;
+    writeDensityFields true;
+    zones ();
+}
